@@ -1,0 +1,7 @@
+build/
+upstream-regscript/
+*.o
+*.so
+*.dylib
+__pycache__/
+.DS_Store
