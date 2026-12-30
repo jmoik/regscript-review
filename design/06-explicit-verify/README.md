@@ -29,7 +29,7 @@ Core avoids this for unused `OP_NOP`s with a relay rule.
 
 **Suggested change:** treat `5a` and `5b` as nonstandard too.
 
-<mark>jr: ACK. We can rethink this; maybe should just be op_success</mark>
+<mark>jr: ACK. We can rethink this; maybe should just be op_success semantic since there's no reason to reserve in particular.</mark>
 
 ## Note: `SUCCESS` in unused code
 

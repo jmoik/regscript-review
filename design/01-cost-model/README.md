@@ -162,14 +162,14 @@ caches, the mempool cost of a late failure, and quadratic work when every input 
   ([Issue 02](../../issues/02-budget-double-stacking/)). We found no stated reason for sharing itself.
 - `TXGET` ([Design 04](../04-transaction-reads/)) would not need sharing either, since each read is at most 520 bytes. But scripts
   that read many outputs need compute funded by output weight, as in the first middle option.
-  <mark> JR: I guess one TXGET question, what happens with a huge op-return? Maybe needs special handling...</mark>
+  <mark> JR: I guess one TXGET question, what happens with a huge op-return or legacy script? RN we reject the TXGET for it... Maybe needs special handling, or a TXGET hash of output for supporting something like that, but that could introduce quadratic hashing...</mark>
 
 ## What holds up
 
 `FILL(0)` clears 520 kB for one tick, but a block of 21,273 such inputs, each touching 126 pages, takes only 0.09 s (~6,400
 Schnorr equivalents). Slower memory and many threads on Linux were not tested.
 
-<mark>JR: yeah getting 0'd/zeroing memory is super cheap, not expensive enough to meter. I chose zero cost because a script of <520 bytes> 3DUP*333 would be much more expensive and still be "small". Philosophically, the point of cost is not to make transactions pay for doing things, it's only to bound DoS. So if a block full of doing worst case is so cheap no real reason to meter it.</mark>
+<mark>JR: yeah getting 0'd/zeroing memory is super cheap, not expensive enough to meter. I chose zero cost because a script of `<520 bytes> DUP 2DUP 3DUP*332` would be much more expensive and still be "small". Philosophically, the point of cost is not to make transactions pay for doing things, it's only to bound DoS. So if a block full of doing worst case is so cheap no real reason to meter it.</mark>
 
 ## Suggestion
 

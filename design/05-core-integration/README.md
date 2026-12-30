@@ -41,7 +41,7 @@ Four things do not:
 4. **It depends on BIP 360 (P2MR)**, which is not activated.
 
 
-<mark>JR: So what?</mark>
+<mark>JR: Generally, so what? The main reason to pay attention to things is if they need to go in at the same time as P2MR, Scoped Authorization Delegation and Compression would (for different reasons -- scoped would work later, but not for non-opted-in non-target outputs, so opt-in must be a-priori, compression must be included with p2mr for it to ever work)</mark>
 
 ## Suggested changes
 

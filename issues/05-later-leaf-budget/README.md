@@ -20,4 +20,4 @@
   counts as `164 + W`. A later leaf may only add limits. BIP 440 has a similar sentence. Funding compute by weight only
   ([Design 01](../../design/01-cost-model/)) avoids the problem, because no header changes the budget.
 
-<mark>JR: Seems like a drafting error, shouldn't be a new leaf, should just be OP_SUCCESS.... In any case, we want a BUDGET setting, not just padding. Can compute the BUDGET totoal per tx statically and then bound it. Old nodes should not include new leafs by discourage rules. New nodes can include and set correctly</mark>
+<mark>JR: ACK. Seems like a drafting error, caused by moving the opcode encodings around, shouldn't be a new leaf, should just be OP_SUCCESS.... In any case, we want a BUDGET setting, not just padding. Can compute the BUDGET totoal per tx statically and then bound it. Old nodes should not include new leafs by discourage rules. New nodes can include and set correctly</mark>

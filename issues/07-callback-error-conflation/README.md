@@ -14,3 +14,6 @@
 - **Reproduced (`repro.c`):** `HASH`, `SIGHASH` and `BIP340SCHNORR` with `NULL` callbacks, and a simulated allocation
   failure, give the same outputs as an invalid signature.
 - **Smallest fix:** return valid, invalid or host error as three separate results, and reject `NULL` callbacks at entry.
+
+
+<mark>JR: ACK. We should track exact reasons for fail, or better yet, contract that we should only link to non-allocating/deterministic libraries?</mark>
