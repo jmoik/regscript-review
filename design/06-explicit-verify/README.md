@@ -17,10 +17,22 @@
 - **Demonstrated (`repro.c`, part A):** a failing `BIP340SCHNORR` and a false `EQUAL` are both accepted without `VERIFY`.
 - **Suggested change:** fail on a non-empty invalid signature, as BIP 342 does, and warn in the assembler about unread results.
 
-> **JR** — I think returning a boolean here was a mistake. I'd lean toward `BIP340SCHNORRVERIFY`
-> with no destination register. That way the author can't accidentally ignore a failed check.
-> For a hash-based signature implemented in script, the author still has to enforce the final
-> comparison. Giving it the same automatic check would take a dedicated opcode.
+> **JR** — I think returning a boolean here was a mistake. I'd give `BIP340SCHNORRVERIFY` an
+> expected result in place of the destination register. We can fit a literal `0` or `1` in the
+> existing destination nibble, so the instruction stays the same size and there's no result to ignore.
+>
+> Why allow `0`? Suppose Alice signs a statement claiming Bob's signature is valid, committing
+> to his key, message and exact signature bytes. A fraud proof would require Alice's signature
+> to be valid and Bob's to be invalid. I wouldn't require a canonical “false” signature.
+> Any well-framed signature that fails verification counts as false. A wrong operand length
+> still fails the script, and a host error never counts as false.
+>
+> The expected result is visible in the bytecode. If we ever do batch verification, we can
+> identify the positive checks statically and batch compatible ones as we encounter them.
+> We'd check negative cases individually.
+>
+> For hash-based signatures implemented in script, the author still has to enforce the final
+> comparison. Giving them the same automatic check would take a dedicated opcode.
 
 ## Note: reserved timelocks can still be relayed
 
