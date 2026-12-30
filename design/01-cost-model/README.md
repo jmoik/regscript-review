@@ -171,9 +171,14 @@ caches, the mempool cost of a late failure, and quadratic work when every input 
 `FILL(0)` clears 520 kB for one tick, but a block of 21,273 such inputs, each touching 126 pages, takes only 0.09 s (~6,400
 Schnorr equivalents). Slower memory and many threads on Linux were not tested.
 
-> **JR** — This is why I left `FILL(0)` without a per-slot charge. Even a short Tapscript sequence
-> like `<520 bytes> DUP 2DUP 3DUP*332` can fill all 1,000 stack slots, and I'd expect those copies
-> to cost more than zeroing the same amount of memory. My goal is to bound worst-case validation
+> **JR** — Yeah, getting zeroed memory or zeroing it yourself is usually super cheap. `calloc`
+> can take advantage of the OS supplying zeroed pages on demand. For memory you already have,
+> the compiler or C library can turn `memset` into a platform-specific instruction like
+> `REP STOSB` on x86 or just a tight loop of wide stores.
+>
+> That's why I didn't charge per slot for `FILL(0)`. A short Tapscript sequence like
+> `<520 bytes> DUP 2DUP 3DUP*332` can fill all 1,000 stack slots, and I'd expect those copies to
+> cost more than zeroing the same amount of memory. My goal is to bound worst-case validation
 > time. If a whole block of these initializations is cheap, I see little reason to meter each slot.
 
 ## Suggestion
