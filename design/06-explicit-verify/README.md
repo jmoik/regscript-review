@@ -27,9 +27,14 @@
 > Any well-framed signature that fails verification counts as false. A wrong operand length
 > still fails the script, and a host error never counts as false.
 >
-> The expected result is visible in the bytecode. If we ever do batch verification, we can
-> identify the positive checks statically and batch compatible ones as we encounter them.
-> We'd check negative cases individually.
+> We could also keep `0` through `d` for `r0` through `r13` and use `e` and `f` for the two
+> literals. I doubt we'd miss `r14` here. The script would need the expected result before the
+> check runs. It could compute it earlier or read a claimed result from the witness, verify it
+> against the signature and then use that same register in the rest of the script.
+>
+> If we ever do batch verification, we'd know statically which literal checks require a valid
+> signature. For a register we'd know when we read it. We could batch compatible positive
+> checks and verify negative cases individually.
 >
 > For hash-based signatures implemented in script, the author still has to enforce the final
 > comparison. Giving them the same automatic check would take a dedicated opcode.
