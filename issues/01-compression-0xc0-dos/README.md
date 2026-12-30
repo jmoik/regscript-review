@@ -13,6 +13,8 @@
   `OP_RIPEMD160` calls on 520 B, against about 1.71 million today.
 - **Smallest fix:** compress only metered leaves. Never decode `0xc0` or unassigned leaf versions before dispatch.
 
-> **JR** — Agreed. I'm happy to leave Tapscript (`0xc0`) and unassigned leaf versions uncompressed.
+> **JR** — I'm happy to leave Tapscript (`0xc0`) uncompressed. I'd keep compression available for
+> unassigned leaf versions so older nodes can authenticate compressed spends of future leaves.
+>
 > If we want to compress Tapscript, I'd look at charging varops for expensive operations like
 > `OP_RIPEMD160`. We could also reconsider including Tapscript in P2MR at all.
