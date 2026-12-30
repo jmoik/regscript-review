@@ -17,6 +17,9 @@
 - **Demonstrated (`repro.c`, part A):** a failing `BIP340SCHNORR` and a false `EQUAL` are both accepted without `VERIFY`.
 - **Suggested change:** fail on a non-empty invalid signature, as BIP 342 does, and warn in the assembler about unread results.
 
+
+<mark>JR: I agree this is a mistake I think. Probably should be `BIP340SCHNORRVERIFY` and no register argument. Note that with hash based signatures there's no way to fix this issue without a specific opcode. </mark>
+
 ## Note: reserved timelocks can still be relayed
 
 The two reserved timelock modes, `5a xx` and `5b xx`, do nothing until a soft fork defines them (`register-script.md`
@@ -26,6 +29,8 @@ Core avoids this for unused `OP_NOP`s with a relay rule.
 
 **Suggested change:** treat `5a` and `5b` as nonstandard too.
 
+<mark>jr: ACK. We can rethink this; maybe should just be op_success</mark>
+
 ## Note: `SUCCESS` in unused code
 
 A call to the same or a later routine is a `SUCCESS` marker, even in code that never runs (`register-script.md` L516–518,
@@ -34,3 +39,5 @@ L1661–1666). It accepts the whole leaf before `MAIN` runs (`repro.c`, part B).
 We don't count this as a flaw. Tapscript and GSR also accept reserved opcodes in unused code, the behaviour is deliberate
 (L1983–1986), and upstream's assembler rejects such programs. It matters for a co-signer who receives a leaf as bytes: they
 must scan it first (L2033–2035), and the C interface has no function for that.
+
+<mark>Yup.</mark>

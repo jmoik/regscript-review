@@ -53,3 +53,8 @@ There is also a choice of form. Wider `ADD`, `SUB` and `MUL` are the more genera
 the witness data that otherwise proves each reduction, but need a division.
 
 A pairing-based verifier written in today's RegScript would show how much this matters.
+
+
+
+<mark>JR: Agree it's worth considering, might even make sense to have an explicit 64-bit v.s. largenum ops? Very tricky design space! I've also thought a bit about having a compact arithmetic circuit section e.g. `CIRCUIT { r1 <- r0 + r0; r1,r0 <- r1 * r1; }` to make for more efficient arithmetic, which could also support some kind of vectorizing limbs for more efficiency... But i think this is a real gripe if people want to implement custom maths. I would set the limit at MAX_ELEM/2 to make mul output a hi and lo that are in-bounds? So 260? Or smaller.
+</mark>

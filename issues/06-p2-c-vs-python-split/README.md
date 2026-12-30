@@ -26,3 +26,5 @@ A node that calls only the two C functions accepts spends that the specification
   consensus can guarantee that. Without it, a node that stores less than the whole program may have to decompress it again for
   every backward jump.
 - **If the rule stays:** enforce it inside `rs_verify_pooled`, so that no caller can forget it.
+
+<mark>JR: The decompression is layered out of RegScript; it's a higher order concern. RegScript C API should have sufficient hooks for integration to support compressed eval w/ paging and page cache tracking. Not implemented directly as unclear we'll go that route. My argument for paging: we have to pick _some_ program size limit. Be it 128k or 4mb. We could then page within that size and allow bigger programs. So it's sort-of-free, up to the amount of compute limit we decide.</mark>

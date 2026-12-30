@@ -12,3 +12,5 @@
   upstream's `z16_decode_p2`. Single operations are timed and the block total is calculated: about 27.4 million
   `OP_RIPEMD160` calls on 520 B, against about 1.71 million today.
 - **Smallest fix:** compress only metered leaves. Never decode `0xc0` or unassigned leaf versions before dispatch.
+
+<mark>JR: Smart, agreed. Maybe we just add a small varops cost for some of the crappier cost wise opcodes in legacy script like RIPEMD160, or maybe we drop legacy script from P2MR. I'm OK with not compressing legacy script</mark>

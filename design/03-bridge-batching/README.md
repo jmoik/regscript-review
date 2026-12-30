@@ -63,3 +63,6 @@ has no witness bytes. A settlement with 256 payouts and nothing else uses 95% of
 - 32 is gsr-bridge's chosen batch size, not a limit of GSR. Its script grows with each further slot, since GSR has no loops.
 - Part of RegScript's lead comes from savings that would also work in GSR, such as reading less of the parent transaction.
 - RegScript's Lean proofs do not cover the new instructions, and only an AI agent has reviewed the prototype.
+
+
+<mark>JR: Ack. Agree on providing sha256 midstate. It's a very useful primitive and not having it feels wrong. I really mainly left it out since _including it_ doesn't obviate the need for CHAIN/PATH, so it felt like it was making the spec bigger for little gain. See [04](../04-transaction-reads/README.md) for TXGET.</mark>

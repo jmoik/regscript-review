@@ -54,3 +54,6 @@ outputs, RegScript in P2MR.*
 - `SIGHASH` is enough for small transactions, and `SINGLE` checks the output with the same index at a fixed cost.
 - Every instruction adds to the specification and the proofs. Our prototype does not update the Lean proofs.
 - Rebuilding the message makes the author account for every field. With direct reads it is easier to forget one.
+
+
+<mark>JR: ACK. I generally agree. I left it out because introspection isn't the focus/main goal, it just so happens to be possible, albeit a bit less efficient than ideal. However, it's pretty compelling to not make people's life hell if they're going to do it anyways, and I've received feedback from VAULT people that they want RegScript to be easy to write VAULTs in.</mark>

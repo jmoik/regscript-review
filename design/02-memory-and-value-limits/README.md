@@ -39,3 +39,9 @@ mempool.*
 
 Separate value width from the 12-bit code and price `REDUCE` by length. Then raise the value limit, and leave headroom in the
 memory limit. Drop the page rule and only limit the size of the decoded program.
+
+
+<mark>
+JR: Reduce happens to be really cheap (will comment elsewhere). WRT Data, I'm OK with any memory limit, it just needs to be picked, and analysis re-rerun. 520KB is the current worst-case used by Script. RegScript is quite efficient, so you could argue for less I suppose? An argument for more would maybe be (for some reason) wanting to like parse an entire max weight block?
+I Agree with evaluating if it should be different, just don't have a frame of reference for a motivation.
+</mark>

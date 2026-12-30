@@ -23,3 +23,5 @@
 - **Smallest fix:** drop the second block cap and fund compute only from weight that has no limit of its own: outputs,
   overhead and `0xda` inputs. If spends must be able to buy extra compute, count it as weight. [Design 01](../../design/01-cost-model/README.md#single-cap-effective_weight-and-budget-trade-offs)
   gives the formula.
+
+<mark>JR: Seem fixable/already designed? I think the budget rule just needs to go in with the weight... it's designed to be compatible. Sort of like option 2, but option 2 makes some mistakes.</mark>

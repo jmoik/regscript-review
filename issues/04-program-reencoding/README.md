@@ -18,3 +18,7 @@
   related hole: a relayer can add zero bytes to an argument that is only used as a number.
 - **Smallest fix:** commit to the transmitted program item in the signature message. The cost is that relays and miners can
   no longer compress a program for the sender.
+
+  <mark>JR: I truly think this is fine. We just need a standard relay compressor, and it can be upgraded over time if we want to. We can even, if we like, update relay-WTXID to operate on the decompressed program bytes, or even just entirely drop the program itself (keeping the hash path) and WTXID is still fully bound. Updating for a different relay-WTXID is a bit of a hassle, but very doable. Signature message commitment isn't foolproof, and maybe is a bit of a layer violation. I agree we could consider it. WTXID malleability is only an issue for relay reasons fwiw.
+  Another option would be to have encoder "seasons" and every so often do a fork where we retire the old standard encoder and switch to a new one. I don't love that as encoding isnt a bijection, but it could be an option.
+  </mark>
