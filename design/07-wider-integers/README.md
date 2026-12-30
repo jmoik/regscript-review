@@ -54,7 +54,11 @@ the witness data that otherwise proves each reduction, but need a division.
 
 A pairing-based verifier written in today's RegScript would show how much this matters.
 
-
-
-<mark>JR: Agree it's worth considering, might even make sense to have an explicit 64-bit v.s. largenum ops? Very tricky design space! I've also thought a bit about having a compact arithmetic circuit section e.g. `CIRCUIT { r1 <- r0 + r0; r1,r0 <- r1 * r1; }` to make for more efficient arithmetic, which could also support some kind of vectorizing limbs for more efficiency... But i think this is a real gripe if people want to implement custom maths. I would set the limit at MAX_ELEM/2 to make mul output a hi and lo that are in-bounds? So 260? Or smaller.
-</mark>
+> **JR** — I think this is a real limitation for people implementing their own arithmetic.
+> It might make sense to keep the 64-bit instructions and add separate wide operations.
+> I've also considered a compact arithmetic section like
+> `CIRCUIT { r1 <- r0 + r0; r1,r0 <- r1 * r1; }`. That might let us vectorize work across limbs.
+>
+> How wide should we go? I'd consider 260 bytes (`MAX_ELEM / 2`) or less if we want the entire
+> product to fit in one register. If `MUL` writes the high and low halves separately, as suggested
+> here, both halves fit even with 520-byte operands.

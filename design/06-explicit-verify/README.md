@@ -17,8 +17,10 @@
 - **Demonstrated (`repro.c`, part A):** a failing `BIP340SCHNORR` and a false `EQUAL` are both accepted without `VERIFY`.
 - **Suggested change:** fail on a non-empty invalid signature, as BIP 342 does, and warn in the assembler about unread results.
 
-
-<mark>JR: I agree this is a mistake I think. Probably should be `BIP340SCHNORRVERIFY` and no register argument. Note that with hash based signatures there's no way to fix this issue without a specific opcode. </mark>
+> **JR** — I think returning a boolean here was a mistake. I'd lean toward `BIP340SCHNORRVERIFY`
+> with no destination register. That way the author can't accidentally ignore a failed check.
+> For a hash-based signature implemented in script, the author still has to enforce the final
+> comparison. Giving it the same automatic check would take a dedicated opcode.
 
 ## Note: reserved timelocks can still be relayed
 
@@ -29,7 +31,9 @@ Core avoids this for unused `OP_NOP`s with a relay rule.
 
 **Suggested change:** treat `5a` and `5b` as nonstandard too.
 
-<mark>jr: ACK. We can rethink this; maybe should just be op_success semantic since there's no reason to reserve in particular.</mark>
+> **JR** — Agreed. I don't see a strong reason to reserve these two encodings specifically for
+> timelocks. We could give them the usual `SUCCESS` semantics, in which case the existing relay
+> rule would cover them.
 
 ## Note: `SUCCESS` in unused code
 
@@ -40,4 +44,4 @@ We don't count this as a flaw. Tapscript and GSR also accept reserved opcodes in
 (L1983–1986), and upstream's assembler rejects such programs. It matters for a co-signer who receives a leaf as bytes: they
 must scan it first (L2033–2035), and the C interface has no function for that.
 
-<mark>Yup.</mark>
+> **JR** — Agreed. A co-signer needs to check the whole leaf for `SUCCESS`, including unused code.

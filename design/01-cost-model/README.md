@@ -25,7 +25,6 @@ ticks and does not use program compression. The GSR weight includes 500 WU to ma
 1. **Bulk operations are priced by the tick.** That fits a 64-bit `ADD`: 2,500 varops, against 2,168 in GSR. But copying
    costs a tick per 8 bytes, where BIP 440 charges 56 varops. A 520 B `MOVE` costs 35 times as much as `OP_DUP` in GSR, and a
    520 B `XOR` 68 times as much as `OP_XOR`.
-
 2. **Every opcode has its own formula.** BIP 440 builds all costs from nine primitives. In RegScript, `READ` copies 255 bytes
    for 1 tick, while `ARG` charges 33 (`values.c` L189, `policy.c` L311).
 3. **One CPU.** The prices come from an Apple M4. Upstream says its measurements do not establish portable upper bounds
@@ -162,14 +161,20 @@ caches, the mempool cost of a late failure, and quadratic work when every input 
   ([Issue 02](../../issues/02-budget-double-stacking/)). We found no stated reason for sharing itself.
 - `TXGET` ([Design 04](../04-transaction-reads/)) would not need sharing either, since each read is at most 520 bytes. But scripts
   that read many outputs need compute funded by output weight, as in the first middle option.
-  <mark> JR: I guess one TXGET question, what happens with a huge op-return or legacy script? RN we reject the TXGET for it... Maybe needs special handling, or a TXGET hash of output for supporting something like that, but that could introduce quadratic hashing...</mark>
+
+  > **JR** — What should `TXGET` do with a large `OP_RETURN` or legacy script? The current sketch
+  > fails the read if the script exceeds 520 bytes. We could offer a selector for the output hash,
+  > but we'd need to avoid quadratic work if many inputs ask for the same large output.
 
 ## What holds up
 
 `FILL(0)` clears 520 kB for one tick, but a block of 21,273 such inputs, each touching 126 pages, takes only 0.09 s (~6,400
 Schnorr equivalents). Slower memory and many threads on Linux were not tested.
 
-<mark>JR: yeah getting 0'd/zeroing memory is super cheap, not expensive enough to meter. I chose zero cost because a script of `<520 bytes> DUP 2DUP 3DUP*332` would be much more expensive and still be "small". Philosophically, the point of cost is not to make transactions pay for doing things, it's only to bound DoS. So if a block full of doing worst case is so cheap no real reason to meter it.</mark>
+> **JR** — This is why I left `FILL(0)` without a per-slot charge. Even a short Tapscript sequence
+> like `<520 bytes> DUP 2DUP 3DUP*332` can fill all 1,000 stack slots, and I'd expect those copies
+> to cost more than zeroing the same amount of memory. My goal is to bound worst-case validation
+> time. If a whole block of these initializations is cheap, I see little reason to meter each slot.
 
 ## Suggestion
 
@@ -178,5 +183,8 @@ Fund compute from all weight that has no limit of its own, and drop the separate
 some compressed scripts is acceptable, otherwise `effective_weight` with a ratio cap, and decide before activation. Keep the budget
 per-input unless scripts can read other inputs' witnesses.
 
-
-<mark>JR: Overall this specific complaint doc feels only of mild quality... deifnitely we should revisit the specific costs, and ensure the integration story makes sense, but overall it feels a little apocolyptic for things that can be tuned readily.</mark>
+> **JR** — I agree we should measure across CPUs, revisit individual prices and work out how
+> reservations count toward block weight. I'm less concerned about the spread in Schnorr
+> equivalents. A conservative price can hurt throughput, as the STARK example shows, but I don't
+> expect every operation to take the same time per tick. We can still tune these prices before
+> activation.
