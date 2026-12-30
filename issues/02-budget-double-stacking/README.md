@@ -23,3 +23,11 @@
 - **Smallest fix:** drop the second block cap and fund compute only from weight that has no limit of its own: outputs,
   overhead and `0xda` inputs. If spends must be able to buy extra compute, count it as weight. [Design 01](../../design/01-cost-model/README.md#single-cap-effective_weight-and-budget-trade-offs)
   gives the formula.
+
+> **JR** — I designed `BUDGET` so we could count compute toward block weight, though the draft still
+> has two independent caps. Like Option 2, I'd charge excess compute as weight. I'd keep the
+> absolute budget in the leaf and give each input its own allowance. Use it or lose it.
+>
+> Wallets should leave room for fee inputs when they set the budget. We could also cap a single
+> declaration at, say, 98% of the block limit. That still leaves the question of how much work a
+> small transaction should be able to request under relay policy.

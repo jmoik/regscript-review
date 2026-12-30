@@ -63,3 +63,8 @@ has no witness bytes. A settlement with 256 payouts and nothing else uses 95% of
 - 32 is gsr-bridge's chosen batch size, not a limit of GSR. Its script grows with each further slot, since GSR has no loops.
 - Part of RegScript's lead comes from savings that would also work in GSR, such as reading less of the parent transaction.
 - RegScript's Lean proofs do not cover the new instructions, and only an AI agent has reviewed the prototype.
+
+> **JR** — Agreed. I'd like to expose the SHA-256 midstate so scripts can hash a long message
+> in pieces. I left it out because we'd still need `CHAIN` and `PATH`, and I wasn't sure the extra
+> complexity was worth it. Hashing an entire ancestor transaction is a good reason to include it.
+> I've addressed `TXGET` in [Design 04](../04-transaction-reads/).

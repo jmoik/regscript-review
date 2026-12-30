@@ -9,3 +9,9 @@
 - **Reproduced (`repro.c`):** a program with `b0 23` and a failing `VERIFY` is accepted with no instruction executed. The same
   program with `55` is rejected.
 - **Smallest fix:** correct the sentence, as proposed in [JeremyRubin/regscript#34](https://github.com/JeremyRubin/regscript/pull/34).
+
+> **JR** — Fixed in [RegScript #34](https://github.com/JeremyRubin/regscript/pull/34). Thanks for catching this.
+
+> **JR** — Separately, `BIP340SCHNORR` only works on a subset of the curves that `LOADCURVE`
+> accepts. I'm skeptical about the practical need for arbitrary curves, but I wonder whether
+> we should support verification on more of them.

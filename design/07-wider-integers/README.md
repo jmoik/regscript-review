@@ -53,3 +53,12 @@ There is also a choice of form. Wider `ADD`, `SUB` and `MUL` are the more genera
 the witness data that otherwise proves each reduction, but need a division.
 
 A pairing-based verifier written in today's RegScript would show how much this matters.
+
+> **JR** — I think this is a real limitation for people implementing their own arithmetic.
+> It might make sense to keep the 64-bit instructions and add separate wide operations.
+> I've also considered a compact arithmetic section like
+> `CIRCUIT { r1 <- r0 + r0; r1,r0 <- r1 * r1; }`. That might let us vectorize work across limbs.
+>
+> How wide should we go? I'd consider 260 bytes (`MAX_ELEM / 2`) or less if we want the entire
+> product to fit in one register. If `MUL` writes the high and low halves separately, as suggested
+> here, both halves fit even with 520-byte operands.

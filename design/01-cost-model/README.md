@@ -162,10 +162,24 @@ caches, the mempool cost of a late failure, and quadratic work when every input 
 - `TXGET` ([Design 04](../04-transaction-reads/)) would not need sharing either, since each read is at most 520 bytes. But scripts
   that read many outputs need compute funded by output weight, as in the first middle option.
 
+  > **JR** — What should `TXGET` do with a large `OP_RETURN` or legacy script? The current sketch
+  > fails the read if the script exceeds 520 bytes. We could offer a selector for the output hash,
+  > but we'd need to avoid quadratic work if many inputs ask for the same large output.
+
 ## What holds up
 
 `FILL(0)` clears 520 kB for one tick, but a block of 21,273 such inputs, each touching 126 pages, takes only 0.09 s (~6,400
 Schnorr equivalents). Slower memory and many threads on Linux were not tested.
+
+> **JR** — Yeah, getting zeroed memory or zeroing it yourself is usually super cheap. `calloc`
+> can take advantage of the OS supplying zeroed pages on demand. For memory you already have,
+> the compiler or C library can turn `memset` into a platform-specific instruction like
+> `REP STOSB` on x86 or just a tight loop of wide stores.
+>
+> That's why I didn't charge per slot for `FILL(0)`. A short Tapscript sequence like
+> `<520 bytes> DUP 2DUP 3DUP*332` can fill all 1,000 stack slots, and I'd expect those copies to
+> cost more than zeroing the same amount of memory. My goal is to bound worst-case validation
+> time. If a whole block of these initializations is cheap, I see little reason to meter each slot.
 
 ## Suggestion
 
@@ -173,3 +187,9 @@ Build opcode costs from a few primitives and calibrate them on several CPUs, inc
 Fund compute from all weight that has no limit of its own, and drop the separate 4,000,000 CU cap. Use weight only if padding for
 some compressed scripts is acceptable, otherwise `effective_weight` with a ratio cap, and decide before activation. Keep the budget
 per-input unless scripts can read other inputs' witnesses.
+
+> **JR** — I agree we should measure across CPUs, revisit individual prices and work out how
+> reservations count toward block weight. I'm less concerned about the spread in Schnorr
+> equivalents. A conservative price can hurt throughput, as the STARK example shows, but I don't
+> expect every operation to take the same time per tick. We can still tune these prices before
+> activation.

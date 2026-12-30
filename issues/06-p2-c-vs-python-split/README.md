@@ -26,3 +26,11 @@ A node that calls only the two C functions accepts spends that the specification
   consensus can guarantee that. Without it, a node that stores less than the whole program may have to decompress it again for
   every backward jump.
 - **If the rule stays:** enforce it inside `rs_verify_pooled`, so that no caller can forget it.
+
+> **JR** — I'd keep decompression outside the VM. If we keep paging, the C API should expose the
+> execution reads the host needs to enforce the schedule. It doesn't do that today because we're
+> still deciding whether to adopt paging.
+>
+> What I like about paging is that it lets us choose the resident code limit independently of the
+> program size limit. A validator could run a compressed program larger than 128 KiB while keeping
+> only 128 KiB of decoded code in memory, subject to the schedule and compute limits.

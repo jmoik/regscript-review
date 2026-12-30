@@ -18,3 +18,16 @@
   related hole: a relayer can add zero bytes to an argument that is only used as a number.
 - **Smallest fix:** commit to the transmitted program item in the signature message. The cost is that relays and miners can
   no longer compress a program for the sender.
+
+> **JR** — I'm comfortable letting relayers and miners recompress a signed program. I'd prefer a
+> standard relay encoder that we can upgrade over time. I'm open to a sighash commitment, but I'm
+> reluctant to tie signatures to transport encoding. We'd lose the ability to recompress after
+> signing, and the rule wouldn't help a covenant that requires no signature.
+>
+> My main concern with the changing wtxid is relay. We could define a separate relay ID using the
+> decoded program, or explore omitting the program and retaining the Merkle path. Either approach
+> would take coordination. We'd still need the actual wtxid to identify the exact witness, and we'd
+> have to recheck the transaction's weight and budget after re-encoding.
+>
+> Another option would be encoder “seasons,” with coordinated switches from one standard encoder
+> to the next. I'm less keen on that given how many encodings can represent the same program.

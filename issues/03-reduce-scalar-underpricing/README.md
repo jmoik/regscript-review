@@ -22,3 +22,11 @@
   for full VM measurements on more CPUs.
 - **Smallest fix:** charge by length, as `XOR` and `VERIFY_EQUAL` do. Moving the test out of the loops also closes much
   of the gap, but changes a function that the Lean proofs cover.
+
+> **JR** — I expected a vectorized `REDUCE` to be cheap enough to cover with the dispatch tick.
+> I had hardware wallets in mind for the portable fallback, but x86-64 builds also use it today.
+> I'll check which loops the compiler vectorizes at `-O3` on x86-64 and add explicit SIMD where needed.
+>
+> I'd like more operations to cost just the dispatch tick if the measurements support it.
+> We need to check both a block full of one operation and the cost of mixing it with expensive
+> operations in the same block.

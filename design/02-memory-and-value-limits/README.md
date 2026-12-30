@@ -39,3 +39,13 @@ mempool.*
 
 Separate value width from the 12-bit code and price `REDUCE` by length. Then raise the value limit, and leave headroom in the
 memory limit. Drop the page rule and only limit the size of the decoded program.
+
+> **JR** — I'd separate the 520-byte value limit from the 520 kB memory limit. The Falcon examples
+> show why wider values might help. We'd need to rerun the cost analysis at any new width,
+> particularly for [`REDUCE`](../../issues/03-reduce-scalar-underpricing/).
+>
+> I used 520 kB as a starting point because that's how much payload Script's stacks can hold.
+> I'd compare peak memory per validation thread, including overhead on both sides. If RegScript
+> has less overhead, we could use the savings for a larger arena or keep the smaller footprint.
+> What workload needs random access to more than 520 kB? Parsing an entire maximum-weight block
+> comes to mind, but I'd like a concrete use case to guide the choice.
