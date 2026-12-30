@@ -14,5 +14,4 @@
 - **Smallest fix:** compress only metered leaves. Never decode `0xc0` or unassigned leaf versions before dispatch.
 
 <mark>JR: Smart, agreed. Maybe we just add a small varops cost for some of the crappier cost wise opcodes in legacy script like RIPEMD160, or maybe we drop legacy script from P2MR. I'm OK with not compressing legacy script.
-Also an expansion limit of 16x for legacy script would help ensure it's no more than 64MB executable.
 </mark>
