@@ -19,6 +19,15 @@
 - **Smallest fix:** commit to the transmitted program item in the signature message. The cost is that relays and miners can
   no longer compress a program for the sender.
 
-  <mark>JR: I truly think this is fine. We just need a standard relay compressor, and it can be upgraded over time if we want to. We can even, if we like, update relay-WTXID to operate on the decompressed program bytes, or even just entirely drop the program itself (keeping the hash path) and WTXID is still fully bound. Updating for a different relay-WTXID is a bit of a hassle, but very doable. Signature message commitment isn't foolproof, and maybe is a bit of a layer violation. I agree we could consider it. WTXID malleability is only an issue for relay reasons fwiw.
-  Another option would be to have encoder "seasons" and every so often do a fork where we retire the old standard encoder and switch to a new one. I don't love that as encoding isnt a bijection, but it could be an option.
-  </mark>
+> **JR** — I'm comfortable letting relayers and miners recompress a signed program. I'd prefer a
+> standard relay encoder that we can upgrade over time. I'm open to a sighash commitment, but I'm
+> reluctant to tie signatures to transport encoding. We'd lose the ability to recompress after
+> signing, and the rule wouldn't help a covenant that requires no signature.
+>
+> My main concern with the changing wtxid is relay. We could define a separate relay ID using the
+> decoded program, or explore omitting the program and retaining the Merkle path. Either approach
+> would take coordination. We'd still need the actual wtxid to identify the exact witness, and we'd
+> have to recheck the transaction's weight and budget after re-encoding.
+>
+> Another option would be encoder “seasons,” with coordinated switches from one standard encoder
+> to the next. I'm less keen on that given how many encodings can represent the same program.

@@ -10,5 +10,8 @@
   program with `55` is rejected.
 - **Smallest fix:** correct the sentence, as proposed in [JeremyRubin/regscript#34](https://github.com/JeremyRubin/regscript/pull/34).
 
-<mark>JR: fixed, thanks.</mark>
-<mark>JR: I also wonder if we should handle BIP340SCHNORR a bit differently / support curves a lil differently, since BIP340SCHNORR doesn't work with all curves... a bit silly since picking random curves is stupid, but we could do the right thing for a wider variety of curves...</mark>
+> **JR** — Fixed in [RegScript #34](https://github.com/JeremyRubin/regscript/pull/34). Thanks for catching this.
+
+> **JR** — Separately, `BIP340SCHNORR` only works on a subset of the curves that `LOADCURVE`
+> accepts. I'm skeptical about the practical need for arbitrary curves, but I wonder whether
+> we should support verification on more of them.

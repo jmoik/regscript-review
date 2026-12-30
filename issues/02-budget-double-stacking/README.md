@@ -24,5 +24,10 @@
   overhead and `0xda` inputs. If spends must be able to buy extra compute, count it as weight. [Design 01](../../design/01-cost-model/README.md#single-cap-effective_weight-and-budget-trade-offs)
   gives the formula.
 
-<mark>JR: Seem fixable/already designed? I think the budget rule just needs to go in with the weight... it's designed to be compatible. Sort of like option 2, but option 2 makes some mistakes. I think inputs should not permit work sharing. Use it or lose it. Wallets should be designed to not blow the entire budget to make invalid scripts, alternatively we could set the max CU decl to be a buffer below (e.g., 98% max).
-</mark>
+> **JR** — I designed `BUDGET` so we could count compute toward block weight, though the draft still
+> has two independent caps. Like Option 2, I'd charge excess compute as weight. I'd keep the
+> absolute budget in the leaf and give each input its own allowance. Use it or lose it.
+>
+> Wallets should leave room for fee inputs when they set the budget. We could also cap a single
+> declaration at, say, 98% of the block limit. That still leaves the question of how much work a
+> small transaction should be able to request under relay policy.

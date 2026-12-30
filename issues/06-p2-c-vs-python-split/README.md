@@ -27,4 +27,10 @@ A node that calls only the two C functions accepts spends that the specification
   every backward jump.
 - **If the rule stays:** enforce it inside `rs_verify_pooled`, so that no caller can forget it.
 
-<mark>JR: The decompression is layered out of RegScript; it's a higher order concern. RegScript C API should have sufficient hooks for integration to support compressed eval w/ paging and page cache tracking. Not implemented directly as unclear we'll go that route. My argument for paging: we have to pick _some_ program size limit. Be it 128k or 4mb. We could then page within that size and allow bigger programs. So it's sort-of-free, up to the amount of compute limit we decide.</mark>
+> **JR** — I'd keep decompression outside the VM. If we keep paging, the C API should expose the
+> execution reads the host needs to enforce the schedule. It doesn't do that today because we're
+> still deciding whether to adopt paging.
+>
+> What I like about paging is that it lets us choose the resident code limit independently of the
+> program size limit. A validator could run a compressed program larger than 128 KiB while keeping
+> only 128 KiB of decoded code in memory, subject to the schedule and compute limits.

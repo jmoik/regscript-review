@@ -15,5 +15,6 @@
   failure, give the same outputs as an invalid signature.
 - **Smallest fix:** return valid, invalid or host error as three separate results, and reject `NULL` callbacks at entry.
 
-
-<mark>JR: ACK. We should track exact reasons for fail, or better yet, contract that we should only link to non-allocating/deterministic libraries?</mark>
+> **JR** — Agreed. The host needs to know why verification failed so it can distinguish an
+> operational failure from an invalid spend. Could we also require the libraries we link against
+> to be deterministic and avoid allocating during verification?
